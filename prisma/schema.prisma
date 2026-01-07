@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlserver"
+}
+
+model Employee {
+  EmployeeId Int     @id(map: "PK__Employee__7AD04F1116B6247D") @default(autoincrement())
+  FullName   String? @db.NVarChar(100)
+  Phone      String? @db.NVarChar(20)
+  Position   String? @db.NVarChar(50)
+}
+
+model Book {
+  id     Int    @id(map: "PK__Book__3213E83FF0805C8E")
+  title  String @db.VarChar(255)
+  author String @db.VarChar(255)
+  status String @db.VarChar(50)
+}
